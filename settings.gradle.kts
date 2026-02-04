@@ -12,8 +12,13 @@ plugins {
 
 nmcpSettings {
   centralPortal {
-    username = System.getenv("MAVEN_CENTRAL_USERNAME") ?: ""
-    password = System.getenv("MAVEN_CENTRAL_PASSWORD") ?: ""
+    val props = java.util.Properties()
+    val propsFile = java.io.File(System.getProperty("user.home"), ".gradle/gradle.properties")
+    if (propsFile.exists()) {
+      propsFile.inputStream().use { props.load(it) }
+    }
+    username = props.getProperty("mavenCentralUsername") ?: System.getenv("MAVEN_CENTRAL_USERNAME") ?: ""
+    password = props.getProperty("mavenCentralPassword") ?: System.getenv("MAVEN_CENTRAL_PASSWORD") ?: ""
   }
 }
 
